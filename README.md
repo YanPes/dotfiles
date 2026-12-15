@@ -1,27 +1,68 @@
 # YanPes Dotfiles
 
-**My personal development environment configs** — a collection of shell and editor settings I use to bootstrap my workstation.
-
-This repository contains configuration files (dotfiles) that help me quickly set up a consistent working environment on any linux based system.
+**My personal development environment configs**: the shell, prompt, editor and multiplexer settings I use to bootstrap a Linux workstation.
 
 As I constantly optimize my workflows, this repository will be under constant change to reflect my current way of working.
 
 ---
 
-## 📦 What’s Included
+## 📦 What's Included
 
-This repo currently includes:
+| Path | Target | What |
+| --- | --- | --- |
+| `.zshrc` | `~/.zshrc` | Zsh + Oh My Zsh, PATH, tools, aliases |
+| `.p10k.zsh` | `~/.p10k.zsh` | Powerlevel10k prompt (nerdfont-v3) |
+| `.zshrc.local.example` | `~/.zshrc.local` | Template for machine-local settings and secrets (never committed) |
+| `nvim/` | `~/.config/nvim` | LazyVim config (Snacks picker/explorer, Blink completion) |
+| `.config/herdr/config.toml` | `~/.config/herdr/config.toml` | [herdr](https://herdr.dev) terminal multiplexer |
+| `.config/opencode/` | `~/.config/opencode/` | opencode config |
+| `.tmux.conf`, `.tmux-startup.sh` | `~/` | Legacy tmux setup |
 
-- **Neovim configurations** (`nvim/`) — my setup for a modern Vim experience  
-- **Zsh setup** (`.zshrc`) — shell configuration and aliases  
-- **Tmux config & startup script** (`.tmux.conf`, `.tmux-startup.sh`) — terminal multiplexer preferences
-
-> These files customize tools I use daily to boost productivity and maintain consistency across machines.
+> No secrets live in this repo. Tokens, work aliases and hosts belong in `~/.zshrc.local`, which `.zshrc` sources last.
 
 ---
 
 ## 🚀 Getting Started
 
-1. **Clone the repo**
-   ```bash
-   git clone https://github.com/YanPes/dotfiles.git ~/.dotfiles
+### 1. Clone
+
+```bash
+git clone https://github.com/YanPes/dotfiles.git ~/.dotfiles
+```
+
+### 2. Zsh, Oh My Zsh and Powerlevel10k
+
+```bash
+# Oh My Zsh
+sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
+
+ZSH_CUSTOM=${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}
+git clone --depth=1 https://github.com/romkatv/powerlevel10k.git "$ZSH_CUSTOM/themes/powerlevel10k"
+git clone https://github.com/zsh-users/zsh-autosuggestions "$ZSH_CUSTOM/plugins/zsh-autosuggestions"
+git clone https://github.com/zsh-users/zsh-syntax-highlighting "$ZSH_CUSTOM/plugins/zsh-syntax-highlighting"
+
+ln -sf ~/.dotfiles/.zshrc ~/.zshrc
+ln -sf ~/.dotfiles/.p10k.zsh ~/.p10k.zsh
+cp ~/.dotfiles/.zshrc.local.example ~/.zshrc.local   # then fill in
+```
+
+The prompt needs a [Nerd Font](https://www.nerdfonts.com/) in your terminal (e.g. MesloLGS NF).
+
+### 3. Neovim (LazyVim)
+
+Requires Neovim ≥ 0.11, `git`, `rg`, `fd` and a C compiler for Treesitter.
+
+```bash
+ln -sfn ~/.dotfiles/nvim ~/.config/nvim
+nvim   # lazy.nvim installs everything on first start
+```
+
+### 4. herdr
+
+```bash
+mkdir -p ~/.config/herdr
+ln -sf ~/.dotfiles/.config/herdr/config.toml ~/.config/herdr/config.toml
+herdr plugin install ChmaraX/herdr-nvim   # nvim sidebar plugin
+```
+
+Plugin installs, logs and session state stay in `~/.config/herdr` and are not tracked.
