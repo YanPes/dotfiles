@@ -1,32 +1,61 @@
+if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+fi
+
 export ZSH="$HOME/.oh-my-zsh"
+ZSH_THEME="powerlevel10k/powerlevel10k"
 
-ZSH_THEME="candy"
+plugins=(
+  git
+  zsh-autosuggestions
+  zsh-syntax-highlighting
+)
 
-plugins=(git)
+source "$ZSH/oh-my-zsh.sh"
 
-alias docs='cd ~/docs/'
-alias conf="cd ~/.config/nvim/"
-alias vi="nvim"
-alias traefik="sudo ./traefik"
-alias tmux="~/.tmux-startup.sh"
+typeset -U path PATH
 
-export PNPM_HOME="/home/yhk/.local/share/pnpm"
-case ":$PATH:" in
-  *":$PNPM_HOME:"*) ;;
-  *) export PATH="$PNPM_HOME:$PATH" ;;
-esac
+export PNPM_HOME="$HOME/.local/share/pnpm"
+export BUN_INSTALL="$HOME/.bun"
+export GOPATH="$HOME/go"
+export NODE_HOME="$HOME/.local/opt/node"
 
-export PATH="$PATH:/opt/nvim-linux-x86_64/bin"
+path=(
+  "$HOME/.local/bin"
+  "$PNPM_HOME"
+  "$BUN_INSTALL/bin"
+  "$HOME/.cargo/bin"
+  $path
+  /usr/local/bin
+  /usr/local/go/bin
+  "$GOPATH/bin"
+  /opt/nvim-linux-x86_64/bin
+)
 
 export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+[ -s "$NVM_DIR/nvm.sh" ] && source "$NVM_DIR/nvm.sh"
+[ -d "$NODE_HOME/bin" ] && path=("$NODE_HOME/bin" $path)
 
-export PATH=$PATH:/usr/local/go/bin
-export GOPATH=$HOME/go
-export GOBIN=$GOPATH/bin
-export PATH=$PATH:/usr/local/bin
-export PATH="$HOME/.cargo/bin:$PATH"
-export PATH=$HOME/.local/bin:$PATH
-export PATH="$HOME/opt/gitkraken:$PATH"
+[ -s "$BUN_INSTALL/_bun" ] && source "$BUN_INSTALL/_bun"
 
-source $ZSH/oh-my-zsh.sh
+if command -v zoxide >/dev/null 2>&1; then
+  eval "$(zoxide init zsh)"
+fi
+
+function y() {
+  local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+  yazi "$@" --cwd-file="$tmp"
+  IFS= read -r -d '' cwd < <(cat -- "$tmp"; printf '\0')
+  [ -n "$cwd" ] && [ "$cwd" != "$PWD" ] && builtin cd -- "$cwd"
+  rm -f -- "$tmp"
+}
+
+alias vi="nvim"
+alias conf="cd ~/.config/nvim/"
+alias docs="cd ~/docs/"
+alias py="python3"
+alias tmux="~/.tmux-startup.sh"
+
+[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+
+[[ ! -f ~/.zshrc.local ]] || source ~/.zshrc.local

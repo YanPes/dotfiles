@@ -1,5 +1,7 @@
-local keymap = vim.keymap
-local opts = { noremap = true, silent = true }
+-- Keymaps are automatically loaded on the VeryLazy event.
+-- LazyVim defaults: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/keymaps.lua
+-- Splits use the LazyVim defaults: <leader>- (below) and <leader>| (right).
+local map = vim.keymap.set
 
 local function paste_plus_into_terminal()
   local text = vim.fn.getreg("+")
@@ -9,37 +11,19 @@ local function paste_plus_into_terminal()
   end
 end
 
--- Window splits
-keymap.set("n", "<leader>sh", ":split<CR>", opts)
-keymap.set("n", "<leader>sv", ":vsplit<CR>", opts)
+-- Terminal in a split
+map("n", "<leader>tv", "<cmd>vsplit | terminal<cr>", { desc = "Terminal (vertical split)" })
+map("n", "<leader>th", "<cmd>split | terminal<cr>", { desc = "Terminal (horizontal split)" })
+map("t", "<Esc>", [[<C-\><C-n>]], { desc = "Exit terminal mode" })
+map("t", "<C-S-v>", paste_plus_into_terminal, { desc = "Paste system clipboard" })
+map("v", "<C-c>", '"+y', { desc = "Copy to system clipboard" })
 
--- Windows split & opening new terminal session
-keymap.set("n", "<leader>tv", ":vsplit | terminal<CR>", opts)
-keymap.set("n", "<leader>th", ":split | terminal<CR>", opts)
-keymap.set("t", "<Esc>", [[<C-\><C-n>]], opts)
-keymap.set("t", "<C-S-v>", paste_plus_into_terminal, opts)
-keymap.set("v", "<C-c>", '"+y', opts)
+-- Previous buffer
+map("n", "gb", "<cmd>bprevious<cr>", { desc = "Previous buffer" })
 
--- Move between open window splits
-keymap.set("n", "sh", "<C-w>h", opts)
-keymap.set("n", "sk", "<C-w>k", opts)
-keymap.set("n", "sj", "<C-w>j", opts)
-keymap.set("n", "sl", "<C-w>l", opts)
+-- Leave insert mode
+map("i", "jj", "<Esc>", { desc = "Exit insert mode" })
 
--- Go back to previous buffer
-keymap.set("n", "gb", ":bprev<CR>", opts)
-
--- Exit "insert" mode with "jj"
-keymap.set("i", "jj", "<ESC>", opts)
-
--- Explorer mappings come from the LazyVim Neo-tree extra.
-
-keymap.set(
-  "n",
-  "<leader>z",
-  "<cmd>lua require'centerpad'.toggle{ leftpad = 20, rightpad = 20 }<cr>",
-  { silent = true, noremap = true }
-)
-
-keymap.set("n", "C-d", "C-dzz", opts)
-keymap.set("n", "C-u", "C-uzz", opts)
+-- Keep the cursor centred when scrolling half pages
+map("n", "<C-d>", "<C-d>zz", { desc = "Scroll down (centred)" })
+map("n", "<C-u>", "<C-u>zz", { desc = "Scroll up (centred)" })
