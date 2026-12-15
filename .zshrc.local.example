@@ -1,0 +1,12 @@
+# ~/.zshrc.local: machine-specific settings, sourced last by ~/.zshrc.
+# Copy to ~/.zshrc.local and fill in. Never commit the real file.
+
+# Secrets / tokens
+# export SOME_REGISTRY_TOKEN="..."
+
+# Work or machine-specific aliases
+# alias work='cd ~/repos/work-project/'
+# alias jump='ssh -i ~/.ssh/<key> user@host'
+
+# Corporate network quirks
+# export NODE_OPTIONS="--use-system-ca"
