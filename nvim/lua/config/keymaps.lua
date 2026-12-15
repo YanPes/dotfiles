@@ -18,12 +18,6 @@ map("t", "<Esc>", [[<C-\><C-n>]], { desc = "Exit terminal mode" })
 map("t", "<C-S-v>", paste_plus_into_terminal, { desc = "Paste system clipboard" })
 map("v", "<C-c>", '"+y', { desc = "Copy to system clipboard" })
 
--- Move between windows
-map("n", "sh", "<C-w>h", { desc = "Window left" })
-map("n", "sj", "<C-w>j", { desc = "Window below" })
-map("n", "sk", "<C-w>k", { desc = "Window above" })
-map("n", "sl", "<C-w>l", { desc = "Window right" })
-
 -- Previous buffer
 map("n", "gb", "<cmd>bprevious<cr>", { desc = "Previous buffer" })
 

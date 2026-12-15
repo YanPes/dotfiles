@@ -15,14 +15,27 @@ As I constantly optimize my workflows, this repository will be under constant ch
 | `.zshrc.local.example` | `~/.zshrc.local` | Template for machine-local settings and secrets (never committed) |
 | `nvim/` | `~/.config/nvim` | LazyVim config (Snacks picker/explorer, Blink completion) |
 | `.config/herdr/config.toml` | `~/.config/herdr/config.toml` | [herdr](https://herdr.dev) terminal multiplexer |
-| `.config/opencode/` | `~/.config/opencode/` | opencode config |
-| `.tmux.conf`, `.tmux-startup.sh` | `~/` | Legacy tmux setup |
+| `.tmux.conf`, `.tmux-startup.sh` | `~/` | tmux config and session startup (`tmux` alias) |
+| `install.sh` | | Bootstrap script for a new machine |
 
 > No secrets live in this repo. Tokens, work aliases and hosts belong in `~/.zshrc.local`, which `.zshrc` sources last.
 
 ---
 
 ## 🚀 Getting Started
+
+### Quick install (Debian/Ubuntu)
+
+```bash
+git clone https://github.com/YanPes/dotfiles.git ~/.dotfiles
+~/.dotfiles/install.sh             # full setup
+~/.dotfiles/install.sh --dry-run   # preview, changes nothing
+~/.dotfiles/install.sh --links-only
+```
+
+It installs the apt packages (zsh, git, ripgrep, fd, fzf, zoxide, tmux, build tools), Neovim, lazygit, yazi, Oh My Zsh with Powerlevel10k and plugins, nvm with Node LTS and pnpm, and the tmux plugin manager. It symlinks the configs (existing files are moved to `*.backup.<timestamp>`), restores Neovim plugins from `lazy-lock.json` and switches the login shell to zsh. You can run it again safely: it skips any step that is already done.
+
+The manual steps below do the same by hand.
 
 ### 1. Clone
 
