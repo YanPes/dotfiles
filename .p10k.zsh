@@ -192,7 +192,7 @@
   #################################[ os_icon: os identifier ]##################################
   # OS identifier color.
   typeset -g POWERLEVEL9K_OS_ICON_FOREGROUND="#282828"
-  typeset -g POWERLEVEL9K_OS_ICON_BACKGROUND="#ebdbb2"
+  typeset -g POWERLEVEL9K_OS_ICON_BACKGROUND="#c0caf5"
   # Custom icon.
   # typeset -g POWERLEVEL9K_OS_ICON_CONTENT_EXPANSION='⭐'
 
@@ -221,7 +221,7 @@
 
   ##################################[ dir: current directory ]##################################
   # Current directory background color.
-  typeset -g POWERLEVEL9K_DIR_BACKGROUND="#458588"
+  typeset -g POWERLEVEL9K_DIR_BACKGROUND="#7aa2f7"
   # Default current directory foreground color.
   typeset -g POWERLEVEL9K_DIR_FOREGROUND="#ebdbb2"
   # If directory is too long, shorten some of its segments to the shortest possible unique
@@ -361,10 +361,10 @@
 
   #####################################[ vcs: git status ]######################################
   # Version control background colors.
-  typeset -g POWERLEVEL9K_VCS_CLEAN_BACKGROUND="#98971a"
-  typeset -g POWERLEVEL9K_VCS_MODIFIED_BACKGROUND="#d79921"
-  typeset -g POWERLEVEL9K_VCS_UNTRACKED_BACKGROUND="#98971a"
-  typeset -g POWERLEVEL9K_VCS_CONFLICTED_BACKGROUND="#cc241d"
+  typeset -g POWERLEVEL9K_VCS_CLEAN_BACKGROUND="#9ece6a"
+  typeset -g POWERLEVEL9K_VCS_MODIFIED_BACKGROUND="#e0af68"
+  typeset -g POWERLEVEL9K_VCS_UNTRACKED_BACKGROUND="#9ece6a"
+  typeset -g POWERLEVEL9K_VCS_CONFLICTED_BACKGROUND="#f7768e"
   typeset -g POWERLEVEL9K_VCS_LOADING_BACKGROUND="#928374"
 
   # Branch icon. Set this parameter to '\UE0A0 ' for the popular Powerline branch icon.
@@ -520,7 +520,7 @@
   typeset -g POWERLEVEL9K_STATUS_OK=false
   typeset -g POWERLEVEL9K_STATUS_OK_VISUAL_IDENTIFIER_EXPANSION='✔'
   typeset -g POWERLEVEL9K_STATUS_OK_FOREGROUND="#b8bb26"
-  typeset -g POWERLEVEL9K_STATUS_OK_BACKGROUND="#3c3836"
+  typeset -g POWERLEVEL9K_STATUS_OK_BACKGROUND="#292e42"
 
   # Status when some part of a pipe command fails but the overall exit status is zero. It may look
   # like this: 1|0.
@@ -534,7 +534,7 @@
   typeset -g POWERLEVEL9K_STATUS_ERROR=false
   typeset -g POWERLEVEL9K_STATUS_ERROR_VISUAL_IDENTIFIER_EXPANSION='✘'
   typeset -g POWERLEVEL9K_STATUS_ERROR_FOREGROUND="#ebdbb2"
-  typeset -g POWERLEVEL9K_STATUS_ERROR_BACKGROUND="#cc241d"
+  typeset -g POWERLEVEL9K_STATUS_ERROR_BACKGROUND="#f7768e"
 
   # Status when the last command was terminated by a signal.
   typeset -g POWERLEVEL9K_STATUS_ERROR_SIGNAL=true
@@ -554,7 +554,7 @@
   ###################[ command_execution_time: duration of the last command ]###################
   # Execution time color.
   typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_FOREGROUND="#282828"
-  typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_BACKGROUND="#d79921"
+  typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_BACKGROUND="#e0af68"
   # Show duration of the last command if takes at least this many seconds.
   typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_THRESHOLD=3
   # Show this many fractional digits. Zero means round to seconds.

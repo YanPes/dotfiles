@@ -1,28 +1,20 @@
 return {
   {
-    "Mofiqul/vscode.nvim",
-    lazy = true,
+    "folke/tokyonight.nvim",
+    lazy = false,
+    priority = 1000,
     opts = {
-      italic_comments = true,
-    },
-  },
-  {
-    "webhooked/kanso.nvim",
-    lazy = true,
-    opts = {
-      theme = "zen",
-      transparent = false,
-      commentStyle = { italic = true },
-      keywordStyle = { italic = false },
-      functionStyle = { italic = false },
-      statementStyle = { italic = false },
-      typeStyle = { italic = false },
+      style = "night",
+      styles = {
+        comments = { italic = true },
+        keywords = { italic = false },
+      },
     },
   },
   {
     "LazyVim/LazyVim",
     opts = {
-      colorscheme = "vscode",
+      colorscheme = "tokyonight-night",
     },
   },
 }
